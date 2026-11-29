@@ -1,6 +1,6 @@
 'use strict';
 // v0.5.6 UI: hash routing, accessible dialogs, single-field lookups and compact tables.
-const ROUTES={home:'home',registry:'equipment',monthly:'monthly',scan:'scan',packscan:'pack-scan',packs:'form-packs',equipmentadmin:'equipment-admin',qr:'qr',cal:'calibration',plans:'plans',case:'bem',tracking:'tracking',risk:'risk',dashboard:'audit-dashboard',history:'history',guide:'guide',auditlog:'audit-log',admin:'users'};
+const ROUTES={home:'home',registry:'equipment',monthly:'monthly',scan:'scan',packscan:'pack-scan',packs:'form-packs',equipmentadmin:'equipment-admin',golive:'go-live',qr:'qr',cal:'calibration',plans:'plans',case:'bem',tracking:'tracking',risk:'risk',dashboard:'audit-dashboard',history:'history',guide:'guide',auditlog:'audit-log',admin:'users'};
 function routeView(){return Object.keys(ROUTES).find(k=>location.hash==='#/'+ROUTES[k])||'home';}
 function setRoute(view,replace=false){const url='#/'+(ROUTES[view]||'home');if(location.hash!==url)history[replace?'replaceState':'pushState'](null,'',url);document.title=(navItems().find(([id])=>id===view)?.[1]||'ภาพรวม')+' | CNMI Equipment Care';}
 window.addEventListener('popstate',async()=>{if(!document.querySelector('.layout'))return;const next=routeView();if(next===S.view){setRoute(S.view,true);return;}if(document.querySelector('dialog[open]')){setRoute(S.view,true);return;}if(!await goView(next,true))setRoute(S.view,true);});

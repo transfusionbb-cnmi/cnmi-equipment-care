@@ -55,3 +55,6 @@ body:not(:has(.layout)) .floating-table-header{display:none}.side-nav .nav:not(.
 
 /* V1.4: quiet destructive action; protected entries show a short neutral reason. */
 .registry-actions{flex-wrap:wrap;justify-content:flex-end;align-items:center}.registry-delete{color:#a33c48}.registry-delete-note{font-size:.78rem;white-space:normal;text-align:right}.legacy-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+
+/* V1.5 Go Live */
+.gl-mode{background:#f1f4f8;color:#52627a;font-weight:600;white-space:nowrap}.gl-mode.good{background:#d4f3e5;color:#176b50}.gl-mode:empty{display:none}.gl-record{padding:10px 0;border-bottom:1px solid #e4e9f3}.gl-record small{display:block;color:#697991;font-size:.8rem}.gl-record pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem;max-height:300px;overflow:auto}.gl-record details{margin-left:32px;font-size:.85rem}.gl-delete{color:#9d3444;border-color:#edccd1}.gl-record .doc-label{align-items:flex-start}.gl-record .doc-label span{min-width:0;overflow-wrap:anywhere}
