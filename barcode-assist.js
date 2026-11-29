@@ -14,6 +14,7 @@
       if(parts.length===(parts[0]==='ECM1'?5:4) && parts[2]==='E'){
         formId=parts[1];asset=parts[3];
         if(parts[0]==='ECM1'){month=parts[4];explicitMonth=true;}
+        if(!formId||!asset||(explicitMonth&&!monthOk(month)))return {ok:false,message:'QR มีข้อมูลเครื่องมือ ฟอร์ม หรือเดือนไม่ครบ'};
         explicitForm=true;kind='equipment-qr';
       }else return {ok:false,message:'QR นี้ไม่ได้ระบุเครื่องมือ หรือโครงสร้างไม่ถูกต้อง'};
     } else {
@@ -31,19 +32,24 @@
           else return {ok:false,message:'หลัง ASSET ต้องเป็น MM-YYYY เช่น CN-B-000310-11-2026'};
         }
         if(tail){
-          const f=forms.find(f=>norm(f.code)===norm(tail)||norm(f.id)===norm(tail));
+          const candidates=forms.filter(f=>norm(f.code)===norm(tail)||norm(f.id)===norm(tail));
+          if(candidates.length>1)return {ok:false,message:'รหัสแบบฟอร์มซ้ำ กรุณาติดต่อ Admin'};
+          const f=candidates[0];
           if(!f)return {ok:false,message:'รหัสแบบฟอร์มท้ายบาร์โค้ดไม่พบในทะเบียน'};
           formId=f.id;explicitForm=true;
         }
       }
     }
-    const equipmentRow=equipment.find(e=>norm(e.asset_new)===norm(asset));
+    const matches=equipment.filter(e=>norm(e.asset_new)===norm(asset));
+    if(matches.length>1)return {ok:false,message:'พบ ASSET ซ้ำในทะเบียน กรุณาติดต่อ Admin'};
+    const equipmentRow=matches[0];
     if(!equipmentRow)return {ok:false,message:'QR มี ASSET ที่ไม่อยู่ในทะเบียน'};
     if(month && !monthOk(month))return {ok:false,message:'เดือน/ปีในรหัสไม่ถูกต้อง'};
     if(!month && monthOk(fallbackMonth))month=fallbackMonth;
     if(formId){const matchForm=forms.find(f=>norm(f.id)===norm(formId));if(!matchForm)return {ok:false,message:'ไม่พบแบบฟอร์มที่ระบุใน QR'};formId=matchForm.id;}
     const eligible=rules.filter(r=>r.active&&r.equipment_id===equipmentRow.id&&(!r.start_month||!month||r.start_month.slice(0,7)<=month));
     const formsOfMachine=[...new Set(eligible.map(r=>r.form_id).filter(id=>forms.some(f=>f.id===id)))];
+    if(explicitForm && value.startsWith('ECM1|') && !formsOfMachine.includes(formId))return {ok:false,message:'QR ไม่ตรงข้อกำหนดรายเดือนของเครื่องนี้'};
     if(!formId && formsOfMachine.length===1)formId=formsOfMachine[0];
     if(formId && explicitForm && !forms.some(f=>f.id===formId))return {ok:false,message:'ฟอร์มที่ยิงไม่ได้อยู่ในทะเบียน'};
     return {ok:true,asset:equipmentRow.asset_new,equipmentId:equipmentRow.id,formId:formId||'',month:month||'',
