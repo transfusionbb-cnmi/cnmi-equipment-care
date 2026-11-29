@@ -52,3 +52,6 @@ body:not(:has(.layout)) .floating-table-header{display:none}.side-nav .nav:not(.
 
 /* V1.3: keep filtered legacy rows hidden despite list-item flex styling. */
 .legacy-row[hidden]{display:none!important}
+
+/* V1.4: quiet destructive action; protected entries show a short neutral reason. */
+.registry-actions{flex-wrap:wrap;justify-content:flex-end;align-items:center}.registry-delete{color:#a33c48}.registry-delete-note{font-size:.78rem;white-space:normal;text-align:right}.legacy-row>div:first-child{min-width:0;overflow-wrap:anywhere}
