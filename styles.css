@@ -49,3 +49,6 @@ body:not(:has(.layout)) .floating-table-header{display:none}.side-nav .nav:not(.
 
 /* V1.1: short contextual guidance; reserve red for actual errors. */
 .inline-help{font-size:.85rem;color:var(--muted,#64748b);padding:4px 0}.inline-help summary{cursor:pointer;color:var(--primary,#5145e5)}.inline-help p{margin:6px 0;line-height:1.5}.note:not(.error){border-left:0!important;background:transparent!important;color:var(--muted,#64748b);padding:2px 0!important;box-shadow:none!important}.message:not(.error){border-left:0!important}.account-menu small{overflow:hidden;text-overflow:ellipsis;max-width:260px;white-space:nowrap}
+
+/* V1.3: keep filtered legacy rows hidden despite list-item flex styling. */
+.legacy-row[hidden]{display:none!important}
