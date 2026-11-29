@@ -58,3 +58,6 @@ body:not(:has(.layout)) .floating-table-header{display:none}.side-nav .nav:not(.
 
 /* V1.5 Go Live */
 .gl-mode{background:#f1f4f8;color:#52627a;font-weight:600;white-space:nowrap}.gl-mode.good{background:#d4f3e5;color:#176b50}.gl-mode:empty{display:none}.gl-record{padding:10px 0;border-bottom:1px solid #e4e9f3}.gl-record small{display:block;color:#697991;font-size:.8rem}.gl-record pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem;max-height:300px;overflow:auto}.gl-record details{margin-left:32px;font-size:.85rem}.gl-delete{color:#9d3444;border-color:#edccd1}.gl-record .doc-label{align-items:flex-start}.gl-record .doc-label span{min-width:0;overflow-wrap:anywhere}
+
+/* V1.6 combined plan calendar and concise import preview */
+.plan-summary{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.plan-summary>div{flex:1 1 140px;background:#f3f5fb;border-radius:10px;padding:10px}.plan-summary small{display:block;color:var(--muted)}.plan-mark.both-mark{background:#dff5ec;color:#08684d}.plan-grid td:not(:first-child),.plan-grid th:not(:first-child){text-align:center}.plan-grid thead th{top:0;z-index:3}.plan-grid thead th:first-child{z-index:5}.plan-grid tbody td:first-child{z-index:2}.plan-grid td:first-child{overflow-wrap:anywhere}
