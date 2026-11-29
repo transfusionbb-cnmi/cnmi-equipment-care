@@ -22,3 +22,6 @@ input,select,textarea{border-color:#d4dbea;color:var(--ink);border-radius:11px;m
 
 /* v0.4.8 */
 .role-switch{width:auto;max-width:100px;min-height:36px;padding:6px 8px;border:1px solid #dedaff;background:#eeecff;color:var(--primary-dark);font-weight:700;font-size:.85rem;flex:none}.scan-confirm{margin:14px 0}.scan-confirm input{width:auto}.scan-link{overflow-wrap:anywhere}.scan-readonly{background:#f6f8ff}.scan-status{margin-top:10px}@media(max-width:480px){.role-switch{max-width:76px;padding:5px;font-size:.76rem}.account-menu{gap:4px}.brand{font-size:.9rem}}
+
+/* v0.5.0 */
+.lookup-search{margin-bottom:6px}.alias-original{display:block;margin:4px 0}.plan-grid th,.plan-grid td{text-align:center;white-space:nowrap}.plan-grid th:first-child,.plan-grid td:first-child{text-align:left;min-width:180px;white-space:normal}.plan-mark{display:inline-block;color:#5145e5;background:#eeecff;border-radius:5px;padding:4px 8px;font-weight:700}
